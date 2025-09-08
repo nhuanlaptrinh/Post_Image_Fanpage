@@ -1,5 +1,5 @@
 {
-  "name": "My workflow 2537",
+  "name": "01. PostImageFacebook",
   "nodes": [
     {
       "parameters": {
@@ -14,7 +14,7 @@
             "parameter": [
               {
                 "name": "caption",
-                "value": "=Xin Chào Đây là bài viết về học toán"
+                "value": "=Xin chào, Bài viết này chỉ để test "
               },
               {
                 "name": "source",
@@ -27,11 +27,17 @@
       "type": "n8n-nodes-base.facebookGraphApi",
       "typeVersion": 1,
       "position": [
-        1152,
-        1904
+        1088,
+        0
       ],
-      "id": "01fcb96c-b6be-437f-b3f0-7d4e5d4cadc8",
-      "name": "Post to Facebook"
+      "id": "7ff15e04-f509-446f-a406-4d010eca383a",
+      "name": "Post to Facebook",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "IEClSKIRZHVQZEDp",
+          "name": "Facebook Graph account 8"
+        }
+      }
     },
     {
       "parameters": {
@@ -42,18 +48,25 @@
       "type": "n8n-nodes-base.facebookGraphApi",
       "typeVersion": 1,
       "position": [
-        368,
-        1904
+        304,
+        0
       ],
-      "id": "54898842-aee5-4007-97b3-d731a664a121",
-      "name": "Get Page ID"
+      "id": "80807aaf-d24b-4420-a55f-23b121ce6a98",
+      "name": "Get Page ID",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "IEClSKIRZHVQZEDp",
+          "name": "Facebook Graph account 8"
+        }
+      }
     },
     {
       "parameters": {
+        "authentication": "serviceAccount",
         "operation": "download",
         "fileId": {
           "__rl": true,
-          "value": "https://drive.google.com/file/d/1mVg5JRclR9H880iFuxVqwE7aIhXP0cQi/view?usp=drive_link",
+          "value": "https://drive.google.com/file/d/1Xp_CLoZO647tXy9xshg3237VZOrxLhvh/view?usp=sharing",
           "mode": "url"
         },
         "options": {}
@@ -61,45 +74,28 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        672,
-        1904
+        608,
+        0
       ],
-      "id": "8f02ce0a-b139-4b67-bb52-bbfcb787c5e1",
-      "name": "Download file"
+      "id": "19573bad-bffa-4a4e-a410-ec1857c90943",
+      "name": "Download file",
+      "credentials": {
+        "googleApi": {
+          "id": "6gtsdykKxQldCTE2",
+          "name": "Google Sheets account 25"
+        }
+      }
     },
     {
       "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        32,
-        1888
+        -32,
+        -16
       ],
-      "id": "5142f83c-bb46-4fb3-9af3-ce822c445c60",
+      "id": "067de3a6-3109-460f-b7d9-e69c51fdd307",
       "name": "When clicking ‘Execute workflow’"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "045a13d9-5689-4446-9ed0-74ccfb9133a1",
-              "name": "title",
-              "value": "Random(title)",
-              "type": "array"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        880,
-        1904
-      ],
-      "id": "5afac8a0-ed75-459f-aaef-869ba0fcc141",
-      "name": "Edit Fields"
     }
   ],
   "pinData": {},
@@ -119,7 +115,7 @@
       "main": [
         [
           {
-            "node": "Edit Fields",
+            "node": "Post to Facebook",
             "type": "main",
             "index": 0
           }
@@ -136,27 +132,17 @@
           }
         ]
       ]
-    },
-    "Edit Fields": {
-      "main": [
-        [
-          {
-            "node": "Post to Facebook",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "6350aab2-d4f1-4c45-b4cf-afc73c69336b",
+  "versionId": "66b3c40b-c408-42fb-9ba6-0bc0d242bfeb",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "94a383c02457267bcc44878635a0fa02b7d3206c5479bfc8890faa812e2bbd97"
   },
-  "id": "Z7Rfz3gfBBOe7KED",
+  "id": "KBZicSwG9D3JVwlC",
   "tags": []
 }
